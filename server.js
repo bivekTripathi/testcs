@@ -58,6 +58,12 @@ function json(res, code, obj) {
 const server = http.createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch (e) { return json(res, 400, { error: 'bad request' }); }
+  if (pathname.startsWith('/api/')) {
+    res.setHeader('Vary', 'Origin');
+    if (req.headers.origin === 'https://viewpoint-conf.oceania.cshare.net') {
+      res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
+    }
+  }
   if (pathname === '/api/info') return json(res, 200, { port: PORT, addresses: lanAddresses(), games: games.size });
   const m = pathname.match(/^\/api\/game\/(\d{6})$/);
   if (m) {
