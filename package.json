@@ -1,0 +1,14 @@
+{
+  "name": "christmas-quiz",
+  "version": "1.0.0",
+  "description": "Kahoot-style real-time multiplayer quiz for office parties (HTML/CSS/vanilla JS + Node WebSockets)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}
